@@ -1,0 +1,179 @@
+{
+  "slug": "q-arm",
+  "publish": true,
+  "title": "Q-Arm Robotic Gripper",
+  "collection": "Learning Portfolio",
+  "collectionAnchor": "portfolio",
+  "active": "project",
+  "context": "Project 1 · ENGINEER 1P13",
+  "summary": "A warehouse packing project combining a custom gripper, Python order processing, and physical pick-and-place tests.",
+  "heroFigure": {
+    "src": "assets/cad-renderings/q-arm-v3-assembly.png",
+    "alt": "V2 gripper assembly showing two curved jaws over meshing gears on the Q-Arm mounting plate.",
+    "caption": "The meshing gears close the two curved jaws around the object. This final design is V2 in my report and V3 in my CAD files."
+  },
+  "sections": {
+    "overview": {
+      "narrative": [
+        "The brief called for a Python program to look up scanned products and coordinate the Q-Arm as it moved them from a tray into a shipping container. Our team developed the order-processing functions and a gripper for objects of different shapes."
+      ],
+      "objectives": [
+        "Process an order through the integrated Python workflow and coordinate the Q-Arm pickup.",
+        "Pick up each target, hold it through the lift and place it safely in its assigned area."
+      ],
+      "outcome": "The arm completed pickups and placements on levels 1–3. Two level 4 objects slipped during lifting."
+    },
+    "skills": {
+      "technical": [
+        "Mechanical CAD and mechanism design. I revised the jaw geometry to accommodate the arm’s approach angle.",
+        "Software debugging. I compared function behaviour with the interface the rest of the program expected."
+      ],
+      "transferable": [
+        "Design collaboration. I translated teammates’ suggestions about contact surfaces into features in the CAD model.",
+        "Technical communication. I explained mismatches to the people who wrote the affected functions before fixing them."
+      ]
+    },
+    "role": {
+      "individual": [
+        "I built my teammates’ contact-face and pad ideas into the model and created every CAD revision, from the four-sided concept to the final V2 assembly.",
+        "I traced and fixed 25 bugs in the integrated program and ran the physical pick-and-place tests on the Q-Arm."
+      ],
+      "team": [
+        "We divided the program into functions and shared the implementation work.",
+        "One teammate proposed a sloped contact face for the wood chip. Another suggested extending the rubber pad past the jaw face so it could flex and accommodate small variations in fit."
+      ]
+    },
+    "design": {
+      "iterations": [
+        {
+          "title": "V1 · Four-sided spiral gripper",
+          "narrative": [
+            "I modelled four jaws that spiralled inward around the target. The idea was to steady the object by gripping it from four sides.",
+            "On the Q-Arm, the gripper approached the table at a tilt. The short jaws could not reach far enough to pick up the target at that angle. With too little time left to revise and retest the four-jaw mechanism, we set V1 aside."
+          ],
+          "figure": {
+            "src": "assets/cad-renderings/q-arm-v1-assembly.png",
+            "alt": "Oblique V1 CAD view showing the gear train, the round slotted plate and the jaw tips beneath it.",
+            "caption": "V1 assembly. The gears drive the slotted plate above the four jaws."
+          },
+          "contextFigure": {
+            "src": "assets/photographs/q-arm-approach-angle.jpg",
+            "alt": "Black Q-Arm mounting plate sloping down from the wrist toward a blue object on the pickup tray.",
+            "caption": "At the pickup position, the front edge of the mounting plate sat closer to the tray than the end attached to the wrist."
+          },
+          "additionalViewsTitle": "V1 top and side CAD views",
+          "additionalViews": [
+            {
+              "src": "assets/cad-renderings/q-arm-v1-top.png",
+              "alt": "V1 CAD top view with four slots around the circular plate and two smaller gears leading back to the mount.",
+              "caption": "Top view. Each of the four jaws attaches at a slot in the circular plate."
+            },
+            {
+              "src": "assets/cad-renderings/q-arm-v1-side.png",
+              "alt": "V1 CAD side view showing the jaw tips projecting a short distance below the gear plate.",
+              "caption": "Side view. The distance the jaws extend below the plate limited their reach when the arm approached the table at an angle."
+            }
+          ]
+        },
+        {
+          "title": "V2 · Curved two-jaw gripper",
+          "narrative": [
+            "I modelled a simpler pair of curved, chopstick-like jaws that could approach the target at an angle. An off-centre object could still block them from closing, so we rotated the base to line up the object between the jaws before gripping it.",
+            "We fitted rubber pads to the inner gripping faces. The pads could flex against the object and partly compensate for small changes in jaw position."
+          ],
+          "figure": {
+            "src": "assets/drawings/q-arm-v3-exploded.png",
+            "alt": "Exploded V2 gripper drawing with curved jaws 10 and 19 above gears 18 and 11, bearings, fasteners and mounting plate.",
+            "caption": "The V2 exploded drawing shows the bearings (12) below the platform (9) and the meshing gears above it. I inspected both locations when I felt movement at the jaw tips."
+          }
+        }
+      ]
+    },
+    "challenges": {
+      "narrative": [
+        "I called our assigned functions using their specified interfaces. Some returned a different value from the one their callers expected. I identified those discrepancies, explained them to my teammates and corrected the functions.",
+        "I fixed 9 bugs in sign_up(), 5 in main(), 3 each in complete_order() and pack_products(), 2 each in authenticate() and customer_summary(), and 1 in lookup_products().",
+        "One registration bug prevented new users from reaching the order screen. In sign_up(), the loop flagged the first forbidden character unconditionally, so even Bradley was rejected. I changed the loop to inspect the characters the user actually entered and flag the ID only when it contained a forbidden character."
+      ],
+      "details": [
+        {
+          "title": "Corrected user ID validation",
+          "code": "invalid_character = False\nfor char in userid:\n    if char in ',\\r\\n\\t\"':\n        invalid_character = True\n        break",
+          "paragraphs": []
+        }
+      ]
+    },
+    "testing": {
+      "narrative": [
+        "After a restart, the same joint angles did not always return the gripper to the same position. We readjusted the arm at the start of lab sessions."
+      ],
+      "rows": [
+        [
+          "Complete the order-processing workflow",
+          "End-to-end run after integrating and debugging the functions",
+          "I ran the full workflow to completion and observed no obvious software errors during that run.",
+          "The integrated program completed the order sequence as expected."
+        ],
+        [
+          "Complete pickup and placement",
+          "Objects on levels 1–3",
+          "The Q-Arm picked up the objects and placed them in their assigned areas.",
+          "Objective met in the observed tests."
+        ],
+        [
+          "Maintain grip through the lift",
+          "Level 4 witch hat and bowl",
+          "The jaws closed around both objects, but each slipped out as the Q-Arm began to lift.",
+          "Neither object could be transferred to the shipping container."
+        ]
+      ],
+      "figures": [],
+      "details": []
+    },
+    "learning": {
+      "experiences": [
+        {
+          "title": "Why I set V1 aside",
+          "paragraphs": [
+            "I spent most of my time on V1 figuring out how to make four jaws close together. I gave much less thought to where those jaws would end up once I mounted them on the Q-Arm. For V2, I started with a different question. Could the jaws reach the object at the angle the arm could actually hold?",
+            "With one week left, some of my teammates felt V1 was close to working. We still needed to test whether the slides moved reliably, how the assembly fit the mount and which pickup angles worked. Starting over carried a risk too. I decided a simpler design would leave us more time to test, and I spent several hours modelling V2."
+          ]
+        },
+        {
+          "title": "Clearance in the printed assembly",
+          "paragraphs": [
+            "When the bowl slipped, I wondered if we needed more torque. The jaws looked closed in CAD, but on the printed gripper I could still move their tips by hand. I traced the vertical play mainly to the bearings and the sideways play to the gear teeth. Changing the gear ratio would still leave that play.",
+            "For mating parts made with this printing process, I’d start with roughly 0.6 mm or more where clearance is needed, then adjust for the intended fit and the accuracy of the print. Assembling the gripper helped me see how the material and the way a part is supported limit what I can change in CAD."
+          ]
+        },
+        {
+          "title": "The handoff between functions",
+          "paragraphs": [
+            "I expected our functions to work together because we had agreed on their interfaces. When I put them together, some returned values the next function couldn’t use. We needed to talk more often while writing the code. Walking through one input and its expected output together would have given us a chance to spot a mismatch earlier."
+          ]
+        }
+      ],
+      "technicalTransfer": {
+        "courses": "V1 made me more careful about the assumptions I make in a model. In a future design course, I’d use a calculation from class to predict how a prototype should behave, then check that prediction in the lab.",
+        "research": "Tracing the jaw movement to two different sources taught me to ask what evidence could distinguish two explanations. In a new experiment, I’d predict the result for each hypothesis, then change one variable while holding the other conditions steady.",
+        "employment": "With one week left on V1, I had to judge how much we still needed to test. If a requirement changed at work, I’d look at which other parts of the system it affected and what we could verify before the deadline."
+      },
+      "nontechnicalTransfer": {
+        "courses": "If the result surprised us, I’d work through the assumptions with my group before revising the design.",
+        "research": "I’d explain which conclusion the measurements support and what another test would need to settle.",
+        "employment": "I’d ask the people building and testing it what risks I’d missed. We could then decide whether to change course and revisit that decision as results came in."
+      }
+    },
+    "reflection": {
+      "reflection": [
+        "As team manager, I sometimes moved on to the next revision before giving a teammate’s idea enough thought. Making decisions quickly helped us keep moving, but it also left fewer opportunities for others to shape the design. Next time I’d share the design work more evenly and give teammates time to explain their choices before I revise the model."
+      ],
+      "improvements": [
+        "Test smaller clearances between the printed gear teeth and check whether the jaws have less sideways play while the gears still mesh and turn smoothly.",
+        "Test whether the Q-Arm’s position function reaches the intended pickup point more consistently after a restart.",
+        "Try flipping the bowl and the witch hat upside down to give the jaws better contact surfaces for lifting.",
+        "Explore a basket with a single claw. Supporting objects from below could improve stability across a wider range of shapes."
+      ]
+    }
+  }
+}
